@@ -26,9 +26,7 @@ async function run() {
     const tuitionsCollection = db.collection("product");
     const reviewsCollection = db.collection("reviews");
     const ordersCollection = db.collection("orders");
-    // const tutorsCollection = db.collection("tutors");
     const userColl = db.collection("users");
-    // const paymentColl = db.collection("payments");
 
     // user related api
 
@@ -102,6 +100,32 @@ async function run() {
         res.send(tuitions);
       } catch (error) {
         res.status(500).send({ message: "Error fetching tuitions" });
+      }
+    });
+
+    // get all product
+    app.get("/dashboard/all-products", async (req, res) => {
+      try {
+        const totalProducts = await tuitionsCollection.countDocuments(); // total products
+        res.send({
+          totalProducts: totalProducts || 0, // default 0
+        });
+      } catch (err) {
+        console.error(err);
+        res.status(500).send({ totalProducts: 0 });
+      }
+    });
+
+    // get all users
+    app.get("/dashboard/all-users", async (req, res) => {
+      try {
+        const totalUsers = await userColl.countDocuments(); // total users
+        res.send({
+          totalUsers: totalUsers || 0, // default 0
+        });
+      } catch (err) {
+        console.error(err);
+        res.status(500).send({ totalUsers: 0 });
       }
     });
 
@@ -210,6 +234,33 @@ async function run() {
         .sort({ createdAt: -1 }) // 🔥 latest first
         .toArray();
 
+      res.send(result);
+    });
+
+    // customer order get
+    app.get("/orders-customer", async (req, res) => {
+      const email = req.query.email;
+      if (!email) {
+        return res
+          .status(400)
+          .send({ message: "Email query parameter is required" });
+      }
+      const result = await ordersCollection
+        .find({ email: email })
+        .sort({ createdAt: -1 }) // 🔥 latest first
+        .toArray();
+      res.send(result);
+    });
+
+    // update order status
+    app.patch("/orders/:id", async (req, res) => {
+      const { id } = req.params;
+      const { status } = req.body;
+
+      const result = await ordersCollection.updateOne(
+        { _id: new ObjectId(id) },
+        { $set: { status } },
+      );
       res.send(result);
     });
 
