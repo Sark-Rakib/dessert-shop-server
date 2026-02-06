@@ -10,6 +10,7 @@ app.use(express.json());
 app.use(cors());
 
 const uri = `mongodb+srv://${process.env.USER_DB}:${process.env.PASSWORD_DB}@cluster0.oibnujx.mongodb.net/?appName=Cluster0`;
+console.log(process.env.USER_DB, process.env.PASSWORD_DB);
 
 const client = new MongoClient(uri, {
   serverApi: {
@@ -21,7 +22,7 @@ const client = new MongoClient(uri, {
 async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+    // await client.connect();
     const db = client.db("dessert-shop");
     const tuitionsCollection = db.collection("product");
     const reviewsCollection = db.collection("reviews");
