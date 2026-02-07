@@ -27,6 +27,7 @@ async function run() {
     const tuitionsCollection = db.collection("product");
     const reviewsCollection = db.collection("reviews");
     const ordersCollection = db.collection("orders");
+    const contactCollection = db.collection("contact");
     const userColl = db.collection("users");
 
     // user related api
@@ -253,6 +254,29 @@ async function run() {
       res.send(result);
     });
 
+    // customer contact
+    app.post("/contact", async (req, res) => {
+      const contact = req.body;
+      const result = await contactCollection.insertOne(contact);
+      res.send(result);
+    });
+
+    app.get("/contact", async (req, res) => {
+      const result = await contactCollection
+        .find()
+        .sort({ createdAt: -1 }) // 🔥 latest first
+        .toArray();
+
+      res.send(result);
+    });
+
+    app.delete("/contact/:id", async (req, res) => {
+      const id = req.params.id;
+      const query = { _id: new ObjectId(id) };
+      const result = await contactCollection.deleteOne(query);
+      res.send(result);
+    });
+
     // update order status
     app.patch("/orders/:id", async (req, res) => {
       const { id } = req.params;
@@ -448,19 +472,6 @@ async function run() {
     // });
 
     // email get
-
-    app.get("/applications", async (req, res) => {
-      const { email } = req.query;
-      let query = {};
-      if (email) {
-        query.tutorEmail = email;
-      }
-      const result = await tutorsCollection
-        .find(query)
-        .sort({ postedAt: -1 })
-        .toArray();
-      res.send(result);
-    });
   } finally {
     // Ensures that the client will close when you finish/error
   }
