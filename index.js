@@ -410,67 +410,6 @@ async function run() {
       res.send(result);
     });
 
-    // payment api
-
-    // app.post("/create-checkout-session", async (req, res) => {
-    //   const paymentInfo = req.body;
-    //   const amount = parseInt(paymentInfo.expectedSalary) * 100;
-
-    //   const session = await stripe.checkout.sessions.create({
-    //     line_items: [
-    //       {
-    //         // Provide the exact Price ID (for example, price_1234) of the product you want to sell
-    //         price_data: {
-    //           currency: "USD",
-    //           unit_amount: amount,
-    //           product_data: {
-    //             name: paymentInfo.tutorName,
-    //           },
-    //         },
-    //         quantity: 1,
-    //       },
-    //     ],
-    //     mode: "payment",
-    //     customer_email: paymentInfo.tutorEmail,
-    //     metadata: {
-    //       tutorId: paymentInfo.tutorId,
-    //     },
-    //     success_url: `${process.env.SITE_DOMAIN}/dashboard/payment`,
-    //   });
-    //   console.log(session);
-    //   res.send({ url: session.url });
-    // });
-
-    // post payment
-
-    // app.post("/payments-test", async (req, res) => {
-    //   const { tutorId, tutorName, tutorEmail, amount } = req.body;
-    //   const result = await paymentColl.insertOne({
-    //     tutorId,
-    //     tutorName,
-    //     tutorEmail,
-    //     amount,
-    //     status: "Paid",
-    //     createdAt: new Date(),
-    //   });
-    //   res.send(result);
-    // });
-
-    // Get all payments
-    // app.get("/payments", async (req, res) => {
-    //   try {
-    //     const payments = await paymentColl
-    //       .find()
-    //       .sort({ createdAt: -1 })
-    //       .toArray();
-    //     res.send(payments);
-    //   } catch (err) {
-    //     res
-    //       .status(500)
-    //       .send({ message: "Error fetching payments", error: err.message });
-    //   }
-    // });
-
     // email get
   } finally {
     // Ensures that the client will close when you finish/error
